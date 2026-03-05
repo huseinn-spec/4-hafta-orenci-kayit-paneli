@@ -1,0 +1,8 @@
+/* App specific overrides if any, mostly using index.css rules */
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: start;
+}

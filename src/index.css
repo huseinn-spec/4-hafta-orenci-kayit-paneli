@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #06b6d4;
+  --primary-hover: #0891b2;
+  --danger-color: #f43f5e;
+  --danger-hover: #be123c;
+
+  --bg-gradient-start: #020617;
+  --bg-gradient-end: #0f172a;
+
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --input-bg: rgba(2, 6, 23, 0.7);
+  --input-border: rgba(6, 182, 212, 0.35);
+  --input-focus: rgba(6, 182, 212, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Layout */
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-top: 1rem;
+  animation: fadeInDown 0.8s ease;
+}
+
+.app-header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #22d3ee, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: .5rem;
+}
+
+.app-header p {
+  color: var(--text-muted);
+}
+
+/* Grid */
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  animation: fadeIn 1s ease 0.2s both;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Glass panels */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  transition: 0.3s;
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+}
+
+.glass-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: .6rem;
+}
+
+/* Form */
+
+.student-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.input-group label {
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+.input-group input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: .8rem 1rem;
+  color: white;
+  font-size: .95rem;
+  transition: .25s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.2);
+}
+
+/* Button */
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(6,182,212,0.4);
+}
+
+/* Table */
+
+.table-container {
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 .5rem;
+}
+
+.student-table th {
+  text-align: left;
+  padding: .9rem;
+  color: var(--text-muted);
+  font-size: .85rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.student-row {
+  background: rgba(255,255,255,0.03);
+  transition: .2s;
+}
+
+.student-row:hover {
+  background: rgba(255,255,255,0.07);
+  transform: scale(1.01);
+}
+
+.student-row td {
+  padding: .9rem;
+}
+
+.student-name {
+  font-weight: 600;
+}
+
+.student-dept {
+  color: #cbd5f5;
+}
+
+/* Delete button */
+
+.btn-delete {
+  background: rgba(244,63,94,0.15);
+  color: var(--danger-color);
+  border: 1px solid rgba(244,63,94,0.25);
+  border-radius: 6px;
+  padding: .45rem .9rem;
+  font-size: .8rem;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn-delete:hover {
+  background: var(--danger-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Animations */
+
+@keyframes fadeInDown {
+  from {
+    opacity:0;
+    transform:translateY(-15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width:7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius:4px;
+}
